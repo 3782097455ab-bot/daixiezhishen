@@ -1,0 +1,13 @@
+{
+  "name": "dmf-mvp",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test",
+    "playtest": "node playtest.mjs",
+    "playtest:browser": "node browser-playtest.mjs",
+    "release": "node release.mjs"
+  }
+}

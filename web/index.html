@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b332d">
+  <title>代谢的花 · 岛上手记</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="identity"><span class="mark" aria-hidden="true">❊</span><h1>代谢的花</h1><span class="subtitle">岛上手记</span></div>
+    <div class="save-tools">
+      <label>本地存档 <select id="slots" aria-label="存档槽"><option value="1">存档 1</option><option value="2">存档 2</option><option value="3">存档 3</option></select></label>
+      <button id="reload">重载</button>
+      <button id="export">导出</button>
+      <button id="import">导入</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main>
+    <div id="notice" role="status" aria-live="polite">正在读取本地存档…</div>
+    <div id="launch"></div>
+    <div id="game" class="layout" hidden>
+      <section class="lane" aria-label="岛上行动">
+        <div id="location"></div>
+        <nav id="tabs" aria-label="行动类别"></nav>
+        <div class="content">
+        <section id="atlas" aria-label="岛屿地图">
+          <div id="map" class="map"><canvas aria-hidden="true"></canvas><div class="nodes"></div></div>
+          <div class="legend"><span id="explored"></span><span>实线 · 步行　虚线 · 近路</span></div>
+        </section>
+        <div id="scene"><img src="./scenes.png" alt=""><p></p></div>
+        <div id="action-note"></div>
+        <div id="actions"></div>
+        <section id="log" hidden>
+          <h3>随身行囊</h3><div id="bag"></div>
+          <h3>离岛线索</h3><div id="goals"></div>
+          <h3>资源分布与补充时间</h3><div id="supplies"></div>
+          <h3>行动记录</h3>
+          <div id="journal"></div>
+        </section>
+        </div>
+      </section>
+      <aside class="lane side" aria-label="体内调控">
+        <div class="content">
+          <div class="section-head"><h2>代谢调控</h2><span id="decision-state"></span></div>
+          <div id="body"></div>
+          <div id="controls"></div>
+          <section id="preview" aria-live="polite"></section>
+        </div>
+        <div id="confirm"></div>
+      </aside>
+    </div>
+  </main>
+  <div id="rotate">请将设备横放，展开岛屿地图与代谢面板</div>
+  <noscript>启用 JavaScript 后可游玩与保存进度。</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

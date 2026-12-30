@@ -1,0 +1,5 @@
+node_modules/
+*.log
+release/*
+!release/DMF-0.6.0.html
+!release/DMF-0.6.0.zip
